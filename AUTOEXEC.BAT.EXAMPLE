@@ -1,0 +1,194 @@
+@ECHO OFF
+REM ===========================================================================
+REM MS-DOS 2.0 Enhanced Edition - AUTOEXEC.BAT Example
+REM ===========================================================================
+REM This file runs automatically when MS-DOS starts
+REM Copy this file to AUTOEXEC.BAT and customize as needed
+REM ===========================================================================
+
+REM Clear Screen and Display Banner
+REM ---------------------------------------------------------------------------
+CLS
+ECHO.
+ECHO ===============================================================================
+ECHO  MS-DOS 2.0 Enhanced Edition
+ECHO  Copyright (C) 2025 - Based on FreeDOS
+ECHO ===============================================================================
+ECHO.
+
+REM Set System Environment Variables
+REM ---------------------------------------------------------------------------
+SET TEMP=C:\TEMP
+SET TMP=C:\TEMP
+SET DIRCMD=/P /O:GN
+
+REM Set Path for Executables
+REM ---------------------------------------------------------------------------
+PATH C:\DOS;C:\UTILS;C:\BIN
+
+REM Set Prompt Style
+REM ---------------------------------------------------------------------------
+REM Standard prompt with path
+PROMPT $P$G
+
+REM Advanced prompt with path and date (requires ANSI.SYS)
+REM PROMPT $E[1;33m$P$E[0m$G
+
+REM Network Configuration
+REM ---------------------------------------------------------------------------
+REM Load network components if needed
+REM GOTO SKIPNET
+REM C:\NET\NET START
+REM :SKIPNET
+
+REM Load CD-ROM Support
+REM ---------------------------------------------------------------------------
+REM MSCDEX driver for CD-ROM access
+REM GOTO SKIPCD
+REM C:\DOS\MSCDEX.EXE /D:MSCD001 /L:D /M:10
+REM :SKIPCD
+
+REM Load Mouse Driver
+REM ---------------------------------------------------------------------------
+REM Start mouse driver for GUI applications
+REM GOTO SKIPMOUSE
+REM C:\DOS\MOUSE.COM
+REM :SKIPMOUSE
+
+REM Sound Card Initialization
+REM ---------------------------------------------------------------------------
+REM Set BLASTER environment for Sound Blaster cards
+REM SET BLASTER=A220 I5 D1 H5 P330 T6
+
+REM Display System Information
+REM ---------------------------------------------------------------------------
+ECHO System Information:
+ECHO -------------------
+VER
+ECHO.
+MEM /C | FIND "Total"
+ECHO.
+
+REM Check for Required Directories
+REM ---------------------------------------------------------------------------
+IF NOT EXIST C:\TEMP\NUL MKDIR C:\TEMP
+IF NOT EXIST C:\TMP\NUL MKDIR C:\TMP
+
+REM Start Disk Cache
+REM ---------------------------------------------------------------------------
+REM SMARTDRV improves disk performance
+REM GOTO SKIPCACHE
+REM C:\DOS\SMARTDRV.EXE 2048 1024
+REM :SKIPCACHE
+
+REM Load Keyboard Layout
+REM ---------------------------------------------------------------------------
+REM For non-US keyboards, load appropriate layout
+REM GOTO SKIPKEYB
+REM C:\DOS\KEYB US,,C:\DOS\KEYBOARD.SYS
+REM :SKIPKEYB
+
+REM Virus Scanner
+REM ---------------------------------------------------------------------------
+REM Run virus scanner on startup (optional)
+REM GOTO SKIPSCAN
+REM C:\DOS\SCAN.EXE C:\ /CLEAN
+REM :SKIPSCAN
+
+REM Application-Specific Settings
+REM ---------------------------------------------------------------------------
+REM Set environment variables for specific applications
+
+REM Example: Borland C++ environment
+REM SET BC=C:\BC
+REM SET INCLUDE=C:\BC\INCLUDE
+REM SET LIB=C:\BC\LIB
+
+REM Example: Turbo Pascal environment
+REM SET TP=C:\TP
+REM SET TURBO=C:\TP
+
+REM Startup Menu
+REM ---------------------------------------------------------------------------
+REM Uncomment for interactive startup menu
+REM GOTO SKIPMENU
+
+:MENU
+ECHO.
+ECHO Startup Options:
+ECHO ----------------
+ECHO 1. Standard Startup
+ECHO 2. Start with CD-ROM support
+ECHO 3. Start with Network support
+ECHO 4. Minimal startup (no drivers)
+ECHO 5. Exit to command prompt
+ECHO.
+CHOICE /C:12345 /N Please select an option [1-5]:
+
+IF ERRORLEVEL 5 GOTO DONE
+IF ERRORLEVEL 4 GOTO MINIMAL
+IF ERRORLEVEL 3 GOTO NETWORK
+IF ERRORLEVEL 2 GOTO CDROM
+IF ERRORLEVEL 1 GOTO STANDARD
+
+:STANDARD
+ECHO Starting standard configuration...
+GOTO DONE
+
+:CDROM
+ECHO Loading CD-ROM support...
+C:\DOS\MSCDEX.EXE /D:MSCD001 /L:D
+GOTO DONE
+
+:NETWORK
+ECHO Loading network support...
+C:\NET\NET START
+GOTO DONE
+
+:MINIMAL
+ECHO Minimal startup - no additional drivers loaded.
+GOTO DONE
+
+REM :SKIPMENU
+
+REM Launch Default Application
+REM ---------------------------------------------------------------------------
+REM Uncomment to auto-start an application
+REM GOTO SKIPAPP
+REM CD C:\APP
+REM C:\APP\PROGRAM.EXE
+REM :SKIPAPP
+
+:DONE
+REM Display Welcome Message
+REM ---------------------------------------------------------------------------
+ECHO.
+ECHO Welcome to MS-DOS 2.0 Enhanced Edition!
+ECHO Type HELP for a list of commands.
+ECHO.
+
+REM End of AUTOEXEC.BAT
+REM ===========================================================================
+
+REM Additional Notes:
+REM ===========================================================================
+REM
+REM PATH: Lists directories to search for executable files
+REM SET: Creates environment variables
+REM PROMPT: Customizes the command prompt appearance
+REM
+REM Press Ctrl+C during AUTOEXEC.BAT execution to interrupt
+REM Press F8 during boot for line-by-line confirmation
+REM Press F5 during boot to bypass AUTOEXEC.BAT
+REM
+REM Common Commands:
+REM   DIR - List files
+REM   CD - Change directory
+REM   COPY - Copy files
+REM   DEL - Delete files
+REM   TYPE - Display file contents
+REM   EDIT - Text editor
+REM   MEM - Display memory information
+REM   HELP - Display help information
+REM
+REM ===========================================================================

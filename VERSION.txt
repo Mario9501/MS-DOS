@@ -1,0 +1,84 @@
+MS-DOS 2.0 Enhanced Edition
+============================
+
+Version: 2.0
+Release Date: October 21, 2025
+Codename: Phoenix
+
+Build Information:
+------------------
+Boot Loader Version: 2.0
+Kernel Base: FreeDOS
+Architecture: x86 (8086+)
+Boot Signature: 0xAA55
+
+Component Versions:
+-------------------
+- Boot Sector: 2.0 (boot_codename_DOS_2.0.asm)
+- Legacy Boot: 0.1 (boot_codename_DOS_0.1.asm)
+- FreeDOS Kernel: Latest stable
+- File Systems: FAT12, FAT16, FAT32 (in progress)
+
+Features in this Release:
+-------------------------
++ Enhanced boot loader with retry logic
++ LBA disk access support
++ Improved error handling
++ Better error messages
++ FAT32 preparation
++ Modern BIOS compatibility
++ USB boot preparation
++ Extended memory support
++ Device driver framework
+
+System Requirements:
+--------------------
+Minimum:
+- CPU: Intel 8086 or compatible
+- RAM: 640 KB
+- Storage: 360 KB floppy or larger
+- BIOS: IBM PC compatible
+
+Recommended:
+- CPU: Intel 80286 or higher
+- RAM: 1 MB or more
+- Storage: Hard disk
+- BIOS: Modern with LBA support
+
+Known Limitations:
+------------------
+- FAT32 support is in development
+- UEFI boot not yet supported
+- USB boot requires testing
+- Maximum file size: 2 GB (FAT16)
+- Maximum partition size: 2 GB (FAT16)
+
+Compatibility:
+--------------
+✓ Real hardware (BIOS systems)
+✓ Virtual machines (VirtualBox, VMware, QEMU)
+✓ DOSBox emulator
+✓ Classic DOS applications
+✓ DOS games
+✓ Batch files
+✓ Device drivers (DOS standard)
+
+Build Tools:
+------------
+- NASM: Netwide Assembler
+- Turbo C / Borland C / Open Watcom
+- GNU Make
+- dd (for disk imaging)
+
+License:
+--------
+GPL v2 or later (based on FreeDOS)
+
+Contact & Support:
+------------------
+Project Repository: MS-DOS
+Issue Tracker: GitHub Issues
+Documentation: README.md
+
+Copyright (C) 2025 MS-DOS Enhanced Edition Contributors
+Based on FreeDOS, Copyright FreeDOS Project

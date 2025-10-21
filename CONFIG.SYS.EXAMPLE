@@ -1,0 +1,125 @@
+REM ===========================================================================
+REM MS-DOS 2.0 Enhanced Edition - CONFIG.SYS Example
+REM ===========================================================================
+REM This file configures the MS-DOS system during boot
+REM Copy this file to CONFIG.SYS and customize as needed
+REM ===========================================================================
+
+REM System Configuration
+REM ---------------------------------------------------------------------------
+COUNTRY=001,437
+DOS=HIGH,UMB
+DOSDATA=UMB
+
+REM Memory Management
+REM ---------------------------------------------------------------------------
+REM Load DOS into High Memory Area (HMA)
+REM Requires 80286 or higher with extended memory
+
+REM Files and Buffers
+REM ---------------------------------------------------------------------------
+FILES=40
+BUFFERS=20,0
+FCBS=4,0
+LASTDRIVE=Z
+
+REM Stack Configuration
+REM ---------------------------------------------------------------------------
+STACKS=9,256
+
+REM Device Drivers
+REM ---------------------------------------------------------------------------
+REM Example device drivers - uncomment and modify paths as needed
+
+REM Extended Memory Manager (XMS)
+REM DEVICE=C:\DOS\HIMEM.SYS
+
+REM Expanded Memory Manager (EMS)
+REM DEVICE=C:\DOS\EMM386.EXE RAM
+
+REM CD-ROM Driver
+REM DEVICE=C:\DOS\OAKCDROM.SYS /D:MSCD001
+
+REM Mouse Driver
+REM DEVICE=C:\DOS\MOUSE.SYS
+
+REM ANSI Console Driver (for color and cursor control)
+REM DEVICE=C:\DOS\ANSI.SYS
+
+REM Disk Cache (improves disk performance)
+REM DEVICE=C:\DOS\SMARTDRV.SYS 2048
+
+REM RAM Drive (creates virtual disk in memory)
+REM DEVICE=C:\DOS\RAMDRIVE.SYS 2048 512 64 /E
+
+REM Network Support
+REM ---------------------------------------------------------------------------
+REM Packet driver and network redirector
+REM DEVICE=C:\NET\NE2000.COM 0x60 10 0x300
+REM DEVICE=C:\NET\NETBEUI.SYS
+
+REM Character Set and Keyboard
+REM ---------------------------------------------------------------------------
+REM DEVICE=C:\DOS\DISPLAY.SYS CON=(EGA,,1)
+REM COUNTRY=001,437,C:\DOS\COUNTRY.SYS
+
+REM Shell Configuration
+REM ---------------------------------------------------------------------------
+REM Specify the command processor and environment size
+SHELL=C:\DOS\COMMAND.COM C:\DOS\ /E:1024 /P
+
+REM Additional Settings
+REM ---------------------------------------------------------------------------
+REM Set number of drive letters
+REM LASTDRIVE=Z
+
+REM Set code page information
+REM DEVICE=C:\DOS\DISPLAY.SYS CON=(EGA,437,1)
+
+REM Performance Tuning
+REM ---------------------------------------------------------------------------
+REM Increase file handles for programs that need many open files
+REM FILES=100
+
+REM Increase buffers for better disk performance
+REM BUFFERS=30,0
+
+REM Environment Variables (use SET in AUTOEXEC.BAT instead)
+REM ---------------------------------------------------------------------------
+REM Environment variables should be set in AUTOEXEC.BAT
+REM Do not use SET commands in CONFIG.SYS
+
+REM MS-DOS 2.0 Specific Settings
+REM ---------------------------------------------------------------------------
+REM Version reporting
+VERSION=7.10
+
+REM ===========================================================================
+REM Configuration Tips:
+REM ===========================================================================
+REM
+REM 1. FILES: Set to 40-100 depending on applications
+REM    - Most programs need at least 20
+REM    - Databases and networks may need 100+
+REM
+REM 2. BUFFERS: Affects disk performance
+REM    - Too few: slow disk access
+REM    - Too many: wastes memory
+REM    - Typical: 20-30 for normal use
+REM
+REM 3. Memory Management:
+REM    - DOS=HIGH saves conventional memory
+REM    - UMB allows loading drivers in upper memory
+REM    - Use DEVICEHIGH for drivers when UMBs are available
+REM
+REM 4. Shell Environment:
+REM    - /E:1024 sets environment size (512-32768 bytes)
+REM    - Increase if you get "Out of environment space"
+REM
+REM 5. Boot Process:
+REM    - CONFIG.SYS is processed before AUTOEXEC.BAT
+REM    - Changes require reboot to take effect
+REM    - Press F8 during boot for step-by-step confirmation
+REM    - Press F5 during boot to bypass CONFIG.SYS
+REM
+REM ===========================================================================
